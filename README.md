@@ -79,16 +79,21 @@ Both frames already reference it, pinned to the major so Dependabot's
 `devcontainers` ecosystem can move the digest in `devcontainer-lock.json`:
 
 ```text
-ghcr.io/centralnicgroup-opensource/rtldev-middleware-devcontainer-features/devbase:1
+ghcr.io/centralnicgroup-opensource/rtldev-middleware-devcontainer-features/devbase:3
 ```
 
-`devbase` declares **Node LTS, the GitHub CLI and the Claude Code CLI** as Feature
-dependencies, so no frame lists any of the three. All are devbase's own plumbing
-rather than a repository choice — the `gh` credential helper cannot work without
-`gh`, and Node carries the language-agnostic tooling every repository has whatever its product
-language is (prettier, husky, lint-staged, and the quality gate that runs them). None
-takes options a repository would want to vary. The consequence is that their digests
+`devbase` declares **Node LTS and the GitHub CLI** as Feature dependencies, so no
+frame lists either. Both are devbase's own plumbing rather than a repository choice
+— the `gh` credential helper cannot work without `gh`, and Node carries the
+language-agnostic tooling every repository has whatever its product language is
+(prettier, husky, lint-staged, and the quality gate that runs them). Neither takes
+options a repository would want to vary. The consequence is that their digests
 move with a `devbase` release rather than with a per-repository Dependabot PR.
+
+The Claude Code CLI was a third dependency until devbase 2.0.0 dropped it
+(RSRMID-3053): the VS Code extension ships its own bundled runtime, so the global
+install was a redundant second copy. A repository that genuinely wants the CLI
+lists that Feature itself.
 
 A frame must therefore **not** re-declare `node:2` to move the Node version. The
 Feature specification treats one Feature id with two different option sets as two
