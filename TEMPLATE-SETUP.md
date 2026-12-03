@@ -163,9 +163,6 @@ cp examples/workflows/release.yml .github/workflows/
       `scripts/jira-skill-policy.sh --local --render <repository>` there. A weekly job in
       the workspace fails on any copy that differs from the template plus its row
 - [ ] `.claude/hooks/tool-output-hygiene.sh` — kept or deleted deliberately
-- [ ] RTK hook in `.claude/settings.json` — kept (it self-guards, so it is inert without
-      the binary), and any personal `rtk hook claude` removed from your own
-      `~/.claude/settings.json` so the two do not both rewrite the same call
 
 ## 8. GitHub repository settings
 

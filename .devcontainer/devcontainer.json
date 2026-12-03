@@ -55,9 +55,8 @@
     // "ghcr.io/devcontainers/features/java:1": { "version": "21" },
 
     // The shared behaviour layer: zsh with the team prompt, commitizen, pnpm, the
-    // gh credential helper, persistent shell history, dependency installation, the
-    // on-attach toolchain banner, and the RTK binary the committed
-    // .claude/settings.json hook looks for.
+    // gh credential helper, persistent shell history, dependency installation and the
+    // on-attach toolchain banner.
     //
     // It also declares its own Feature dependencies — Node LTS and the GitHub CLI
     // — so neither is listed here and their digests move with a devbase release
@@ -71,9 +70,6 @@
     // the VS Code extension ships and runs its own bundled runtime, so the
     // npm-installed global was a redundant second copy — and one that could not
     // update itself, being installed as root into a user-owned global npm tree.
-    // RTK stays regardless: its hook lives in the bind-mounted
-    // ~/.claude/settings.json and fires under the extension's runtime just the
-    // same, so a container without the binary still exits 127 on every Bash call.
     // A repository that genuinely wants the CLI lists that feature itself.
     //
     // Do NOT re-declare node:2 here to move the version. One Feature id with two
@@ -84,7 +80,7 @@
     //
     // Referenced by version, never copied. Options and troubleshooting:
     // https://github.com/centralnicgroup-opensource/rtldev-middleware-devcontainer-features
-    "ghcr.io/centralnicgroup-opensource/rtldev-middleware-devcontainer-features/devbase:2": {}
+    "ghcr.io/centralnicgroup-opensource/rtldev-middleware-devcontainer-features/devbase:3": {}
   },
 
   // No "customizations" block on purpose. devbase contributes the entire shared

@@ -52,7 +52,7 @@ A frame — live or example — holds only what a devcontainer Feature **cannot*
 Everything else — zsh with the team prompt, commitizen, pnpm, **Node LTS**, the
 GitHub CLI, the Claude Code CLI, the `gh` credential helper, persistent shell
 history, the shared VS Code extension set _and its settings_, dependency
-installation, the RTK binary and the on-attach toolchain banner — comes from the
+installation and the on-attach toolchain banner — comes from the
 `devbase` Feature. Do not copy those back into a frame; that is exactly the drift
 the Feature exists to stop. In particular a frame needs no `customizations` block
 at all unless it is adding a language extension of its own.
