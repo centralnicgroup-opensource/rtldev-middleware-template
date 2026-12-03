@@ -23,7 +23,7 @@ a blank repository and a week of copying files out of a neighbour.
 | [`.github/workflows/quality.yml`](.github/workflows/quality.yml) | **Live** language-agnostic gate: prettier, actionlint, shellcheck.                                                                                    |
 | [`.github/dependabot.yml`](.github/dependabot.yml)               | **Live** Dependabot config for this template's own devcontainer lock; replaced by a pruned `examples/dependabot.yml` in a generated repository.       |
 | [`.github/repo-settings.conf`](.github/repo-settings.conf)       | Declared GitHub repository settings — merge buttons, topics, security toggles — reconciled by [`scripts/repo-settings.sh`](scripts/repo-settings.sh). |
-| [`.claude/`](.claude/)                                           | Claude Code settings (incl. the RTK hook), the tool-output-hygiene hook, and the implementer/reviewer subagents.                                      |
+| [`.claude/`](.claude/)                                           | Claude Code settings, the tool-output-hygiene hook, and the implementer/reviewer subagents.                                                           |
 | [`CLAUDE.md`](CLAUDE.md)                                         | The per-repository agent brief, as a fill-in skeleton.                                                                                                |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md)                             | Contribution process and the Code of Conduct.                                                                                                         |
 | [`.github/SECURITY.md`](.github/SECURITY.md)                     | Vulnerability reporting policy and response targets.                                                                                                  |
@@ -85,8 +85,7 @@ ghcr.io/centralnicgroup-opensource/rtldev-middleware-devcontainer-features/devba
 `devbase` declares **Node LTS, the GitHub CLI and the Claude Code CLI** as Feature
 dependencies, so no frame lists any of the three. All are devbase's own plumbing
 rather than a repository choice — the `gh` credential helper cannot work without
-`gh`, the RTK binary is a Claude Code proxy that does nothing without `claude`, and
-Node carries the language-agnostic tooling every repository has whatever its product
+`gh`, and Node carries the language-agnostic tooling every repository has whatever its product
 language is (prettier, husky, lint-staged, and the quality gate that runs them). None
 takes options a repository would want to vary. The consequence is that their digests
 move with a `devbase` release rather than with a per-repository Dependabot PR.
@@ -156,30 +155,6 @@ token remains, so the literal `{{DESCRIPTION}}` never reaches GitHub.
 Branch protection is the exception — it belongs in an **organisation ruleset** targeting
 `rtldev-middleware-*`, because that also covers repositories that do not exist yet.
 See [TEMPLATE-SETUP.md](TEMPLATE-SETUP.md) section 8.
-
-## RTK
-
-`.claude/settings.json` ships a guarded `PreToolUse` hook for
-[RTK](https://github.com/rtk-ai/rtk), the token-optimizing CLI proxy for Claude Code:
-
-```json
-"command": "command -v rtk >/dev/null 2>&1 && exec rtk hook claude || exit 0"
-```
-
-The two halves are centralised separately, on purpose. The **binary** comes from the
-`devbase` devcontainer Feature, so it exists wherever the container is built. The **hook**
-is this committed file, so it is reviewed and versioned and identical for the whole team
-rather than depending on what each developer happened to configure in their personal
-`~/.claude`.
-
-The guard is what makes one file safe in all three places it gets read — host, CI, and
-container. Only the container is guaranteed to have `rtk`; unguarded, the hook would exit
-`127` on every Bash call elsewhere. Guarded, it is a silent no-op until the binary is
-present.
-
-If you already have `rtk hook claude` in your own `~/.claude/settings.json`, remove it —
-user and project hooks both fire, and this one rewrites the command, so two copies race on
-the same tool call.
 
 ## Conventions this template assumes
 

@@ -43,7 +43,7 @@
     // one Feature id with two different option sets is two distinct Features under
     // the spec's equality rule, so Node would install twice into the same nvm
     // path. See ../../../.devcontainer/devcontainer.json for the full reasoning.
-    "ghcr.io/centralnicgroup-opensource/rtldev-middleware-devcontainer-features/devbase:2": {
+    "ghcr.io/centralnicgroup-opensource/rtldev-middleware-devcontainer-features/devbase:3": {
       // A stack whose service setup is elaborate enough to own the whole step
       // (apache config, symlink trees, database seeding) opts out of the generic
       // dependency install and does it in its own postCreateCommand instead.
